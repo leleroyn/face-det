@@ -72,7 +72,19 @@
                     </Grid>
                     <InfoBar x:Name="ModelInfoBar" IsOpen="False" Severity="Warning"
                              Title="模型未就绪"
-                             Message="首次使用请先运行 scripts/prepare-models.ps1 下载 buffalo_sc 模型；模型文件不会打包进应用。" />
+                             Message="首次使用需下载 buffalo_sc 模型（约 24MB，仅非商业研究用途）。点击下方按钮由程序自动下载并校验。" />
+                    <StackPanel Orientation="Horizontal" Spacing="12">
+                        <Button x:Name="DownloadModelButton" Click="DownloadModel_Click">
+                            <StackPanel Orientation="Horizontal" Spacing="8">
+                                <FontIcon Glyph="&#xE896;" Style="{StaticResource ButtonIconStyle}" />
+                                <TextBlock Text="下载模型" />
+                            </StackPanel>
+                        </Button>
+                        <TextBlock x:Name="DownloadStatusText" VerticalAlignment="Center" FontSize="12"
+                                   TextWrapping="Wrap" MaxWidth="420"
+                                   Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                    </StackPanel>
+                    <ProgressBar x:Name="DownloadProgress" Visibility="Collapsed" Height="4" />
                 </StackPanel>
             </Border>
 
