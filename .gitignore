@@ -1,0 +1,20 @@
+# 本地 SDK 与工具链（体积大，不进仓库）
+.dotnet/
+.tools/
+
+# 构建产物
+bin/
+obj/
+*.user
+
+# WorkBuddy 会话数据
+.workbuddy/
+
+# 模型文件（由 scripts/prepare-models.ps1 下载，不打包）
+*.onnx
+
+# 临时与日志
+*.log
+*.tmp
+Thumbs.db
+Desktop.ini

@@ -1,0 +1,127 @@
+<Page
+    x:Class="FaceDet.Pages.VideoSearchPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:FaceDet">
+
+    <Grid Padding="32,24,32,20" RowSpacing="16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <!-- 页头 -->
+        <Grid>
+            <StackPanel Spacing="4">
+                <TextBlock Text="视频检索" Style="{StaticResource PageTitleStyle}" />
+                <TextBlock Text="按时间点抽样扫描视频帧，定位目标人物出现的片段区间。"
+                           Style="{StaticResource PageSubtitleStyle}" />
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Right" VerticalAlignment="Bottom">
+                <Button x:Name="PickButton" Click="Pick_Click" Style="{StaticResource GhostButton}">
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <FontIcon Glyph="&#xE8B9;" Style="{StaticResource ButtonIconStyle}" />
+                        <TextBlock Text="选择视频" />
+                    </StackPanel>
+                </Button>
+                <Button x:Name="RunButton" Click="Run_Click" Style="{StaticResource PrimaryButton}">
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <FontIcon Glyph="&#xE768;" Style="{StaticResource ButtonIconStyle}" />
+                        <TextBlock Text="开始扫描" />
+                    </StackPanel>
+                </Button>
+            </StackPanel>
+        </Grid>
+
+        <!-- 视频 + 人物多选 -->
+        <Border Grid.Row="1" Style="{StaticResource CardStyle}">
+            <StackPanel Spacing="10">
+                <StackPanel Orientation="Horizontal" Spacing="10">
+                    <FontIcon Glyph="&#xE786;" FontSize="16" VerticalAlignment="Center"
+                              Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                    <TextBlock Text="视频文件：" FontWeight="SemiBold" VerticalAlignment="Center" />
+                    <TextBlock x:Name="VideoText" VerticalAlignment="Center" TextWrapping="Wrap"
+                               Foreground="{ThemeResource TextFillColorSecondaryBrush}" Opacity="0.8" />
+                </StackPanel>
+                <ListView x:Name="PersonsList" MaxHeight="120" SelectionMode="None" Padding="0">
+                    <ListView.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <ItemsWrapGrid MaximumRowsOrColumns="5" Orientation="Horizontal" />
+                        </ItemsPanelTemplate>
+                    </ListView.ItemsPanel>
+                    <ListView.ItemTemplate>
+                        <DataTemplate x:DataType="local:PersonVm">
+                            <CheckBox IsChecked="{x:Bind IsSelected, Mode=TwoWay}" Margin="0,2,16,2">
+                                <StackPanel Orientation="Horizontal" Spacing="8">
+                                    <Border Width="28" Height="28" CornerRadius="14" VerticalAlignment="Center"
+                                            Background="{Binding AvatarBrush}">
+                                        <TextBlock Text="{x:Bind Initial}" FontSize="12" FontWeight="SemiBold"
+                                                   HorizontalAlignment="Center" VerticalAlignment="Center"
+                                                   Visibility="{x:Bind InitialVisibility}" />
+                                    </Border>
+                                    <TextBlock Text="{x:Bind Name}" VerticalAlignment="Center" />
+                                </StackPanel>
+                            </CheckBox>
+                        </DataTemplate>
+                    </ListView.ItemTemplate>
+                </ListView>
+            </StackPanel>
+        </Border>
+
+        <!-- 进度 -->
+        <ProgressBar x:Name="Progress" Grid.Row="2" Height="6" CornerRadius="3" Maximum="100" Value="0" />
+
+        <!-- 片段列表 -->
+        <Border Grid.Row="3" Style="{StaticResource CardStyle}" Padding="0">
+            <Grid>
+                <StackPanel x:Name="EmptyHint" HorizontalAlignment="Center" VerticalAlignment="Center"
+                            Spacing="10" Opacity="0.75">
+                    <FontIcon Glyph="&#xE786;" FontSize="42"
+                              Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                    <TextBlock Text="暂无出现片段" HorizontalAlignment="Center" FontWeight="SemiBold" />
+                    <TextBlock Text="选择视频和人物后点击「开始扫描」，命中片段将按时间排列显示。"
+                               Style="{StaticResource PageSubtitleStyle}" TextAlignment="Center" />
+                </StackPanel>
+
+                <ListView x:Name="SegmentsList" Padding="8" SelectionMode="None"
+                          IsItemClickEnabled="True" ItemClick="SegmentsList_ItemClick">
+                    <ListView.ItemTemplate>
+                        <DataTemplate x:DataType="local:SegmentVm">
+                            <StackPanel Orientation="Horizontal" Spacing="14" Height="92">
+                                <Border Width="100" Height="76" CornerRadius="8" VerticalAlignment="Center"
+                                        Background="{Binding ThumbBrush}" />
+                                <StackPanel VerticalAlignment="Center" Spacing="6">
+                                    <Border Background="{ThemeResource AccentFillColorDefaultBrush}" CornerRadius="4"
+                                            Padding="10,4" HorizontalAlignment="Left">
+                                        <TextBlock Text="{x:Bind TimeRange}" FontSize="13" FontWeight="SemiBold"
+                                                   Foreground="White" />
+                                    </Border>
+                                    <TextBlock Text="{x:Bind Persons}" FontSize="15" FontWeight="SemiBold" />
+                                    <StackPanel Orientation="Horizontal" Spacing="12">
+                                        <TextBlock Text="{x:Bind ScoreText}" FontSize="12"
+                                                   Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                                        <TextBlock Text="{x:Bind FramesText}" FontSize="12"
+                                                   Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                                    </StackPanel>
+                                </StackPanel>
+                            </StackPanel>
+                        </DataTemplate>
+                    </ListView.ItemTemplate>
+                </ListView>
+            </Grid>
+        </Border>
+
+        <!-- 状态条 -->
+        <Border Grid.Row="4" Style="{StaticResource StatusStripStyle}">
+            <StackPanel Orientation="Horizontal" Spacing="10">
+                <FontIcon Glyph="&#xE946;" FontSize="14" VerticalAlignment="Center"
+                          Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                <TextBlock x:Name="StatusText" TextWrapping="Wrap" VerticalAlignment="Center"
+                           Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+            </StackPanel>
+        </Border>
+    </Grid>
+</Page>

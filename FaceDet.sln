@@ -1,0 +1,26 @@
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "FaceDet", "FaceDet\FaceDet.csproj", "{B7E3D9A1-5C6F-4E2A-9B8D-2F1A3C4D5E6F}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|x64 = Debug|x64
+		Release|x64 = Release|x64
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{B7E3D9A1-5C6F-4E2A-9B8D-2F1A3C4D5E6F}.Debug|x64.ActiveCfg = Debug|x64
+		{B7E3D9A1-5C6F-4E2A-9B8D-2F1A3C4D5E6F}.Debug|x64.Build.0 = Debug|x64
+		{B7E3D9A1-5C6F-4E2A-9B8D-2F1A3C4D5E6F}.Debug|x64.Deploy.0 = Debug|x64
+		{B7E3D9A1-5C6F-4E2A-9B8D-2F1A3C4D5E6F}.Release|x64.ActiveCfg = Release|x64
+		{B7E3D9A1-5C6F-4E2A-9B8D-2F1A3C4D5E6F}.Release|x64.Build.0 = Release|x64
+		{B7E3D9A1-5C6F-4E2A-9B8D-2F1A3C4D5E6F}.Release|x64.Deploy.0 = Release|x64
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {1A2B3C4D-5E6F-7A8B-9C0D-1E2F3A4B5C6D}
+	EndGlobalSection
+EndGlobal

@@ -1,0 +1,135 @@
+<Page
+    x:Class="FaceDet.Pages.ImageSearchPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:FaceDet">
+
+    <Grid Padding="32,24,32,20" RowSpacing="16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <Grid>
+            <StackPanel Spacing="4">
+                <TextBlock Text="图片检索与标注" Style="{StaticResource PageTitleStyle}" />
+                <TextBlock Text="选择图片，勾选目标人物，自动查找并画框标注，可导出标注图。"
+                           Style="{StaticResource PageSubtitleStyle}" />
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Right" VerticalAlignment="Bottom">
+                <Button x:Name="PickButton" Click="Pick_Click" Style="{StaticResource GhostButton}">
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <FontIcon Glyph="&#xE8B9;" Style="{StaticResource ButtonIconStyle}" />
+                        <TextBlock Text="选择图片" />
+                    </StackPanel>
+                </Button>
+                <Button x:Name="RunButton" Click="Run_Click" Style="{StaticResource PrimaryButton}">
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <FontIcon Glyph="&#xE721;" Style="{StaticResource ButtonIconStyle}" />
+                        <TextBlock Text="开始查找" />
+                    </StackPanel>
+                </Button>
+                <Button x:Name="ExportButton" Click="Export_Click" Style="{StaticResource GhostButton}">
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <FontIcon Glyph="&#xEDE1;" Style="{StaticResource ButtonIconStyle}" />
+                        <TextBlock Text="导出标注图" />
+                    </StackPanel>
+                </Button>
+            </StackPanel>
+        </Grid>
+
+        <Border Grid.Row="1" Style="{StaticResource CardStyle}">
+            <StackPanel Spacing="10">
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                    <FontIcon Glyph="&#xE716;" FontSize="16"
+                              Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                    <TextBlock Text="目标人物（可多选）" Style="{StaticResource SectionTitleStyle}" />
+                </StackPanel>
+                <ListView x:Name="PersonsList" MaxHeight="120" SelectionMode="None" Padding="0">
+                    <ListView.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <ItemsWrapGrid MaximumRowsOrColumns="4" Orientation="Horizontal" />
+                        </ItemsPanelTemplate>
+                    </ListView.ItemsPanel>
+                    <ListView.ItemTemplate>
+                        <DataTemplate x:DataType="local:PersonVm">
+                            <CheckBox IsChecked="{x:Bind IsSelected, Mode=TwoWay}" Margin="0,2,16,2">
+                                <StackPanel Orientation="Horizontal" Spacing="8">
+                                    <Border Width="28" Height="28" CornerRadius="14" VerticalAlignment="Center"
+                                            Background="{Binding AvatarBrush}">
+                                        <TextBlock Text="{x:Bind Initial}" FontSize="12" FontWeight="SemiBold"
+                                                   HorizontalAlignment="Center" VerticalAlignment="Center"
+                                                   Visibility="{x:Bind InitialVisibility}" />
+                                    </Border>
+                                    <TextBlock Text="{x:Bind Name}" VerticalAlignment="Center" />
+                                </StackPanel>
+                            </CheckBox>
+                        </DataTemplate>
+                    </ListView.ItemTemplate>
+                </ListView>
+            </StackPanel>
+        </Border>
+
+        <Grid Grid.Row="2" ColumnSpacing="16">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="2*" />
+                <ColumnDefinition Width="320" />
+            </Grid.ColumnDefinitions>
+
+            <Border Grid.Column="0" Style="{StaticResource CardStyle}" Padding="8">
+                <Grid>
+                    <TextBlock x:Name="PreviewHint" Text="尚未选择图片" Opacity="0.5"
+                               HorizontalAlignment="Center" VerticalAlignment="Center" />
+                    <Image x:Name="PreviewImage" Stretch="Uniform" />
+                </Grid>
+            </Border>
+
+            <Border Grid.Column="1" Style="{StaticResource CardStyle}" Padding="0">
+                <Grid RowSpacing="0">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+                    <StackPanel Margin="16,14,16,8" Orientation="Horizontal" Spacing="8">
+                        <FontIcon Glyph="&#xE7B3;" FontSize="16"
+                                  Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                        <TextBlock Text="命中结果" Style="{StaticResource SectionTitleStyle}" />
+                    </StackPanel>
+                    <ListView x:Name="MatchesList" Grid.Row="1" Padding="8,0" SelectionMode="None">
+                        <ListView.ItemTemplate>
+                            <DataTemplate x:DataType="local:MatchVm">
+                                <Grid ColumnSpacing="10" Height="40">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="14" />
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <Ellipse Width="12" Height="12" VerticalAlignment="Center"
+                                             Fill="{x:Bind Brush}" />
+                                    <TextBlock Grid.Column="1" Text="{x:Bind PersonName}"
+                                               VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
+                                    <Border Grid.Column="2" VerticalAlignment="Center"
+                                            Background="{ThemeResource ControlFillColorDefaultBrush}"
+                                            CornerRadius="4" Padding="8,3">
+                                        <TextBlock Text="{x:Bind ScoreText}" FontSize="12" />
+                                    </Border>
+                                </Grid>
+                            </DataTemplate>
+                        </ListView.ItemTemplate>
+                    </ListView>
+                </Grid>
+            </Border>
+        </Grid>
+
+        <Border Grid.Row="3" Style="{StaticResource StatusStripStyle}">
+            <StackPanel Orientation="Horizontal" Spacing="10">
+                <FontIcon Glyph="&#xE946;" FontSize="14" VerticalAlignment="Center"
+                          Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                <TextBlock x:Name="StatusText" TextWrapping="Wrap" VerticalAlignment="Center"
+                           Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+            </StackPanel>
+        </Border>
+    </Grid>
+</Page>

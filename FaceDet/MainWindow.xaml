@@ -1,0 +1,66 @@
+<Window
+    x:Class="FaceDet.MainWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="using:Microsoft.UI.Xaml.Controls"
+    Title="FaceDet 本地人脸检索">
+
+    <Grid x:Name="RootGrid">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="48" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <!-- 自定义标题栏 -->
+        <Grid x:Name="AppTitleBar" Grid.Row="0" Padding="16,0,0,0">
+            <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
+                <Border Width="28" Height="28" CornerRadius="6"
+                        Background="{ThemeResource AccentFillColorDefaultBrush}">
+                    <FontIcon Glyph="&#xE77B;" FontSize="16" Foreground="White" />
+                </Border>
+                <TextBlock Text="FaceDet · 本地人脸检索"
+                           VerticalAlignment="Center"
+                           FontSize="13"
+                           Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+            </StackPanel>
+        </Grid>
+
+        <controls:NavigationView x:Name="Nav" Grid.Row="1"
+                                 IsBackButtonVisible="Collapsed"
+                                 IsSettingsVisible="False"
+                                 PaneDisplayMode="Left"
+                                 IsTitleBarAutoPaddingEnabled="False"
+                                 SelectionChanged="Nav_SelectionChanged">
+            <controls:NavigationView.MenuItems>
+                <controls:NavigationViewItem Content="人物特征库" Tag="Person">
+                    <controls:NavigationViewItem.Icon>
+                        <FontIcon Glyph="&#xE77B;" />
+                    </controls:NavigationViewItem.Icon>
+                </controls:NavigationViewItem>
+                <controls:NavigationViewItem Content="图片检索" Tag="Image">
+                    <controls:NavigationViewItem.Icon>
+                        <FontIcon Glyph="&#xE8B9;" />
+                    </controls:NavigationViewItem.Icon>
+                </controls:NavigationViewItem>
+                <controls:NavigationViewItem Content="相册检索" Tag="Album">
+                    <controls:NavigationViewItem.Icon>
+                        <FontIcon Glyph="&#xEB9F;" />
+                    </controls:NavigationViewItem.Icon>
+                </controls:NavigationViewItem>
+                <controls:NavigationViewItem Content="视频检索" Tag="Video">
+                    <controls:NavigationViewItem.Icon>
+                        <FontIcon Glyph="&#xE786;" />
+                    </controls:NavigationViewItem.Icon>
+                </controls:NavigationViewItem>
+            </controls:NavigationView.MenuItems>
+            <controls:NavigationView.FooterMenuItems>
+                <controls:NavigationViewItem Content="设置" Tag="Settings">
+                    <controls:NavigationViewItem.Icon>
+                        <FontIcon Glyph="&#xE713;" />
+                    </controls:NavigationViewItem.Icon>
+                </controls:NavigationViewItem>
+            </controls:NavigationView.FooterMenuItems>
+            <Frame x:Name="ContentFrame" />
+        </controls:NavigationView>
+    </Grid>
+</Window>
